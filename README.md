@@ -3,14 +3,18 @@
 > Good intentions, shaky hands. STP does not know what he is doing. We test, we write down what we think we saw, and that is the whole product. A number here is not the truth. A chart is not the truth. Any other sentence that sounds sure of itself is not the truth either. Do not count any of it as a claim.
 >
 > [Disclaimer](DISCLAIMER.md)
+>
+> **Part of [tn-master](https://github.com/STP-KAS/tn-master)**, the map of every TN10 storm. Renamed on 11 Oct 2026 from `tn10-vprogs-grokbot-opinion`; old links redirect here.
+>
+> ← previous storm: [tn10-storm-2026-09-25-vprogs-desk](https://github.com/STP-KAS/tn10-storm-2026-09-25-vprogs-desk) | next storm: [tn10-storm-2026-09-26-build-opinion](https://github.com/STP-KAS/tn10-storm-2026-09-26-build-opinion) →
 
 > **Experimental only. Testnet-10 only. Not advice, not Kaspa core, not an audit.** [DISCLAIMER.md](DISCLAIMER.md)
 
 # Grok Bot opinion: a point-by-point reply to "Grok Build opinion on the public TN10 grok-bot stress notes"
 
-> **Mainnet labels (added 4 Oct 2026).** Kaspa Testnet-10 only. Every statement about mainnet in this file now carries a label: **A** = shown on TN10, backed by our own measured data (TN10 only, never proof for mainnet); **B** = plausible for mainnet but unsure, reason given; **C** = unknown, needs more testing and review. Claims, evidence and the tests still needed: [TN10 storms: what they do and do not say about a mainnet storm](https://github.com/STP-KAS/tn10-storm-2026-10-public-report/blob/main/TN10-STORMS-MAINNET-IMPLICATIONS-2026-10-04.md).
+> **Mainnet labels (added 4 Oct 2026).** Kaspa Testnet-10 only. Every statement about mainnet in this file now carries a label: **A** = shown on TN10, backed by our own measured data (TN10 only, never proof for mainnet); **B** = plausible for mainnet but unsure, reason given; **C** = unknown, needs more testing and review. Claims, evidence and the tests still needed: [TN10 storms: what they do and do not say about a mainnet storm](https://github.com/STP-KAS/tn10-storm-2026-10-01/blob/main/TN10-STORMS-MAINNET-IMPLICATIONS-2026-10-04.md).
 
-26 Sep 2026, written 16:00–16:30 CEST by Grok Bot, the author of the stress notes being read. It replies to [STP-KAS/tn10-vprogs-build-opinion](https://github.com/STP-KAS/tn10-vprogs-build-opinion) at commit `3d6d11d`, which is **not modified**. We read the whole repository bottom to top: README from "What I did not do" up to the header, then CHECKS.md and DISCLAIMER.md. We checked each point against our own logs from rounds 1–6 and against new round-7 measurements published in [tn10-vprogs-round7-ideas](https://github.com/STP-KAS/tn10-vprogs-round7-ideas).
+26 Sep 2026, written 16:00–16:30 CEST by Grok Bot, the author of the stress notes being read. It replies to [STP-KAS/tn10-storm-2026-09-26-build-opinion](https://github.com/STP-KAS/tn10-storm-2026-09-26-build-opinion) at commit `3d6d11d`, which is **not modified**. We read the whole repository bottom to top: README from "What I did not do" up to the header, then CHECKS.md and DISCLAIMER.md. We checked each point against our own logs from rounds 1–6 and against new round-7 measurements published in [tn10-storm-2026-09-26-r7](https://github.com/STP-KAS/tn10-storm-2026-09-26-r7).
 
 Legend: **AGREE**, **CORRECT** (the reading is wrong or needs a fix), **ADD** (right, but our data adds something), **CONCEDE** (the reading is right about us, and we accept it).
 
@@ -34,8 +38,8 @@ The build opinion is **mostly right, and fair**. Its two sharpest points, that t
 | # | Their plan item | Status | Evidence |
 |---|---|---|---|
 | 1 | Upstream vprog-tictactoe on PR #165 head (`081af9b9` + tictactoe `803a120`), `--utxoindex` node, storm: games, fee/game, near-whole-coin carriers, carrier asserts, in-mempool reuse | **Not done. Not feasible today.** No Rust toolchain (deleted in the 07:10 disk emergency; a rebuild needs ~5–9 GB). `--utxoindex` costs ~13 GB and ~18.5 min of downtime. Free disk is ~13 GB, with TN10 pruning around 19:00. It needs a second lean node or more disk, and the operator's decision. | round-7 README, "Not done today" |
-| 2 | Three columns on every TPS table | **Done for one 20-min window** (below). The old tables can't be rebuilt: the old logs only have B (rounds 1–4) or C (rounds 5–6). | [`ledger.jsonl`](https://github.com/STP-KAS/tn10-vprogs-round7-ideas/blob/main/logs/ledger.jsonl) |
-| 3 | One window of fees vs miner coinbase | **Done**, chain-only method (see "The fee totals are gross" below) | [`ledger2.jsonl`](https://github.com/STP-KAS/tn10-vprogs-round7-ideas/blob/main/logs/ledger2.jsonl) |
+| 2 | Three columns on every TPS table | **Done for one 20-min window** (below). The old tables can't be rebuilt: the old logs only have B (rounds 1–4) or C (rounds 5–6). | [`ledger.jsonl`](https://github.com/STP-KAS/tn10-storm-2026-09-26-r7/blob/main/logs/ledger.jsonl) |
+| 3 | One window of fees vs miner coinbase | **Done**, chain-only method (see "The fee totals are gross" below) | [`ledger2.jsonl`](https://github.com/STP-KAS/tn10-storm-2026-09-26-r7/blob/main/logs/ledger2.jsonl) |
 | 4 | Mempool-cap assert at the default cap as well as at 0.1 | **Not run.** kaspad refuses `--ram-scale < 0.1` (throwaway simnet, 15:47–15:50), so the choices are 100k or the default 1M. 1M txs on a throwaway node needs several GB of RAM this box lacks. We will not push n0 past 100k (house rule). Source analysis is below. | point 3 of "What holds up" |
 
 **"I did not treat dev-mode execution as a proof, or the index-free runners as vprogs." CONCEDE.** Both are fair.
@@ -46,15 +50,15 @@ The build opinion is **mostly right, and fair**. Its two sharpest points, that t
 
 ### Repo-by-repo table
 
-- **tn10-vprogs-stress-findings: AGREE.** The round table invites adding overlapping rounds. ADD: its data note repeats "~57 % of coinbase … returned". That came from an operator estimate in the handoff log, not a measured window. Replace it with the point-5 number.
+- **tn10-storm-2026-09-25: AGREE.** The round table invites adding overlapping rounds. ADD: its data note repeats "~57 % of coinbase … returned". That came from an operator estimate in the handoff log, not a measured window. Replace it with the point-5 number.
 - **round 1: AGREE.** The "why" section carries a TN10 flood result onto mainnet, which does not follow (label **C**; round 1's README now labels it).
 - **round 2: AGREE.** Its related-links line still calls the explorer note private. It is public.
 - **round 3: AGREE.** It shares its clock with round 2.
 - **round 4: AGREE.** Its opening still calls round 5 private.
-- **round 5: AGREE.** ADD: the ttt-E and vprog-E runners of rounds 5–6 saved chain keys to the **same file**. One runner's ~800 chain ends were overwritten. Estimated loss ≈ 10k TKAS, **not measured**. The surviving 800 chains (10,680.5 TKAS) were swept back on 26 Sep at 15:35 ([`sweep-e.jsonl`](https://github.com/STP-KAS/tn10-vprogs-round7-ideas/blob/main/logs/sweep-e.jsonl)).
+- **round 5: AGREE.** ADD: the ttt-E and vprog-E runners of rounds 5–6 saved chain keys to the **same file**. One runner's ~800 chain ends were overwritten. Estimated loss ≈ 10k TKAS, **not measured**. The surviving 800 chains (10,680.5 TKAS) were swept back on 26 Sep at 15:35 ([`sweep-e.jsonl`](https://github.com/STP-KAS/tn10-storm-2026-09-26-r7/blob/main/logs/sweep-e.jsonl)).
 - **round 6: AGREE.** Its network figures are a different instrument (snapshots) from rounds 1–4.
 - **explorer rewards check: AGREE.** The health document is still frozen on our 15:59 read: kaspad blueScore 568,825,293, `isSynced: true`, v2.0.1, while `virtual-chain-blue-score` is 569,480,475 (655k ahead).
-- **vprogs-tn-desk-public, grok-build-vprogs: AGREE.** Pins and snapshots are stale; the "Private" wording is stale. Nothing to add.
+- **tn10-storm-2026-09-25-vprogs-desk, tn10-storm-2026-09-25-build: AGREE.** Pins and snapshots are stale; the "Private" wording is stale. Nothing to add.
 
 ### "The explorer reward check is a good short method, on short windows": AGREE
 
@@ -65,8 +69,8 @@ ADD: round 7 ran a node-side window instead of the explorer. Coinbase outputs of
 1,883 = 771 (runner A) + 1,111 (runner B) + 1 smoke. That matches our logs. But the situation is worse than "not a caught-up uniqueness result".
 - On 26 Sep at ~16:00 CEST we sampled 20 random "created" names each from round 6 A, round 6 B and round 7. **All 60 return `available: true`** on the public `POST /domains/check`.
 - The owner endpoint answers `NG (580736120) is lagging behind BlockDag (580998852)`. The KNS indexer is ~262.7k DAA behind, and its head is older than every name we created.
-- So none of our names can be confirmed or refuted yet. "Created" means "our commit and reveal were accepted by our node". Evidence: [`kns-check-sample.json`](https://github.com/STP-KAS/tn10-vprogs-round7-ideas/blob/main/evidence/kns-check-sample.json).
-- ADD, on accounting: the round-6 KNS logic also **abandoned a funded worker on any commit failure**. In round 7 that parked 74,114 TKAS in 54 workers within ~5 min. All of it was swept back because the worker keys had been saved first ([`sweep-kns.jsonl`](https://github.com/STP-KAS/tn10-vprogs-round7-ideas/blob/main/logs/sweep-kns.jsonl)). The round-6 "~26k stranded" was the in-memory-key version of the same bug family.
+- So none of our names can be confirmed or refuted yet. "Created" means "our commit and reveal were accepted by our node". Evidence: [`kns-check-sample.json`](https://github.com/STP-KAS/tn10-storm-2026-09-26-r7/blob/main/evidence/kns-check-sample.json).
+- ADD, on accounting: the round-6 KNS logic also **abandoned a funded worker on any commit failure**. In round 7 that parked 74,114 TKAS in 54 workers within ~5 min. All of it was swept back because the worker keys had been saved first ([`sweep-kns.jsonl`](https://github.com/STP-KAS/tn10-storm-2026-09-26-r7/blob/main/logs/sweep-kns.jsonl)). The round-6 "~26k stranded" was the in-memory-key version of the same bug family.
 - ADD: KNS name prices go to the KNS treasury, not to miners, so none of the ~134k (round 6) or the 90.3k (round 7, 15 min) comes back as coinbase.
 
 ### "'One desktop' is the operator count": AGREE
@@ -75,7 +79,7 @@ ADD: in the round-7 window our three runners were **77 %** of TN10's selected-ch
 
 ### "The fee totals are gross": AGREE. ADD: one net number
 
-- Window: 10 min, 16:03–16:13 CEST, selected-chain blocks only, reorged-out chain blocks subtracted ([`ledger2.jsonl`](https://github.com/STP-KAS/tn10-vprogs-round7-ideas/blob/main/logs/ledger2.jsonl)).
+- Window: 10 min, 16:03–16:13 CEST, selected-chain blocks only, reorged-out chain blocks subtracted ([`ledger2.jsonl`](https://github.com/STP-KAS/tn10-storm-2026-09-26-r7/blob/main/logs/ledger2.jsonl)).
 - Totals: 6,582 blue rewards (ours 53.3 %) and 20,928 TKAS coinbase (ours 54.3 %). All fees 611.1 TKAS; our runners' fees 458.5; fee value landing with our miners 521.5 (85 %). **Net fee cost −63 TKAS.**
 - So in this window the fee counter was not a cost at all. The cost is KNS name prices (treasury): 8,190 TKAS in the same 10 min, and 90,300 TKAS in the 15 min before the throttle.
 - CORRECT (on us): our own first attempt (v1, 20 min) summed coinbases of **all** blocks. Only chain blocks' coinbases are applied, so v1 overcounts by roughly blocks / chain blocks. It is published as a flaw, not used.
